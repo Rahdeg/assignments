@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Assignments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+    <style>
+      .hljs {
+        background: #1e2330 !important;
+        border-radius: 0 0 0.5rem 0.5rem;
+      }
+      .task-card {
+        transition: box-shadow 0.2s;
+      }
+      .task-card:hover {
+        box-shadow: 0 0 0 2px #6366f1;
+      }
+      .copy-btn {
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .copy-btn.copied {
+        background: #22c55e !important;
+      }
+      pre {
+        margin: 0 !important;
+      }
+      code.hljs {
+        padding: 1.25rem !important;
+        font-size: 0.85rem !important;
+        line-height: 1.6 !important;
+      }
+      #no-results {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-950 text-gray-100 min-h-screen font-sans">
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-30 bg-gray-900 border-b border-gray-800 shadow-lg"
+    >
+      <div
+        class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center gap-3"
+      >
+        <div class="flex-1">
+          <h1 class="text-xl font-bold text-indigo-400 tracking-tight">
+            🐍 Python
+          </h1>
+          <p class="text-xs text-gray-500 mt-0.5">
+            17 exercises &amp; solutions
+          </p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <svg
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            id="search"
+            type="text"
+            placeholder="Search by task title…"
+            class="w-full bg-gray-800 border border-gray-700 rounded-lg pl-9 pr-4 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+      <div id="no-results" class="text-center py-20 text-gray-500">
+        <svg
+          class="mx-auto w-12 h-12 mb-3 opacity-40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.182 16.318A4.486 4.486 0 0012.016 15a4.486 4.486 0 00-3.198 1.318M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"
+          />
+        </svg>
+        No tasks match your search.
+      </div>
+
+      <!-- Task 1 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="calculations"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#1</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">Calculations</h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Basic arithmetic operations: addition, subtraction,
+                multiplication, division, modulo and compound interest.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python"># 1. Addition
+print(120 + 43)
+
+# 2. Subtraction
+print(9382 - 450)
+
+# 3. Multiplication
+print(999 * 999)
+
+# 4. Division
+print(120 / 40)
+
+# 5a. Pizza slices left over
+leftover_slices = 50 % 3
+print(leftover_slices)
+
+# 5b. Guido's salary after 5 years with 3.5% annual raise
+salary = 30000
+for year in range(5):
+    salary = salary * 1.035
+print(round(salary, 2))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 2 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="kelvin to celsius"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#2</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Kelvin to Celsius
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Ask the user for a temperature in Kelvin and convert it to
+                Celsius using the offset of 273.15. Includes input validation.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">kelvin_input = input("Enter temperature in Kelvin: ")
+if not kelvin_input.isnumeric():
+    print("Please input a digit.")
+else:
+    kelvin = float(kelvin_input)
+    celsius = kelvin - 273.15
+    print(celsius)</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 3 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="error detector"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#3</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">Error Detector</h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Check the parity of a user-inputted number. Even numbers print
+                'OK!', odd numbers print 'Error detected!'.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">user_input = input("Enter a number: ")
+if not user_input.isnumeric():
+    print("Please input a digit.")
+else:
+    number = int(user_input)
+    if number % 2 == 0:
+        print("OK!")
+    else:
+        print("Error detected!")</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 4 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="percentage to letter grade"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#4</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Percentage to Letter Grade
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Convert a percentage grade (0–100) to a letter grade (A–F) using
+                a chained if/elif/else statement.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">user_input = input("Please give your grade in percentages (0-100): ")
+if not user_input.isnumeric() or not (0 <= int(user_input) <= 100):
+    print("Please input a digit between 0 and 100.")
+else:
+    grade = int(user_input)
+    if grade >= 90:
+        letter = "A"
+    elif grade >= 80:
+        letter = "B"
+    elif grade >= 70:
+        letter = "C"
+    elif grade >= 60:
+        letter = "D"
+    elif grade >= 50:
+        letter = "E"
+    else:
+        letter = "F"
+    print("Your letter grade is " + letter + ".")</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 5 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="password validator"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#5</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Password Validator
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Validate a password against multiple rules: no common keywords,
+                no qwerty prefix, must contain special characters, digits, and
+                mixed case.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">password = input("Your password: ")
+if "password" in password or "123456" in password:
+    print("The password may not contain the keywords \"password\" or \"123456\".")
+elif password.startswith("qwerty"):
+    print("The password may not start with the keyword \"qwerty\" but it may contain it.")
+elif password.isdigit():
+    print("The password must contain at least one non-digit character.")
+elif password.isalpha():
+    print("The password must contain at least one non-alphabetic character.")
+elif "$" not in password and "@" not in password and "!" not in password:
+    print("The password must contain at least one of the following special characters: $, @ or !.")
+elif not any(c.isupper() for c in password) or not any(c.islower() for c in password):
+    print("The password must have both uppercase and lowercase letters.")
+else:
+    print("The password is valid!")</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 6 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="temperature converter"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#6</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Temperature Converter
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Convert Kelvin to both Celsius and Fahrenheit using two separate
+                functions. Uses the
+                <code class="text-indigo-400 bg-gray-800 px-1 rounded text-xs"
+                  >__main__</code
+                >
+                guard pattern.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def kelvin_to_celsius(temperature):
+    return temperature - 273.15
+
+def kelvin_to_fahrenheit(temperature):
+    return (temperature - 273.15) * 9/5 + 32
+
+if __name__ == "__main__":
+    user_input = input("Temperature in Kelvin: ")
+    if not user_input.isnumeric():
+        print("Please input a digit.")
+    else:
+        kelvin = float(user_input)
+        print(kelvin_to_celsius(kelvin))
+        print(kelvin_to_fahrenheit(kelvin))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 7 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="factorial"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#7</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">Factorial</h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Calculate the factorial of a non-negative integer using an
+                iterative loop inside a function.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def factorial(n):
+    result = 1
+    for i in range(1, n + 1):
+        result = result * i
+    return result
+
+if __name__ == "__main__":
+    user_input = input("Enter a non-negative integer: ")
+    if not user_input.isnumeric():
+        print("Please input a non-negative integer.")
+    else:
+        print(factorial(int(user_input)))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 8 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="data analyzer"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#8</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">Data Analyzer</h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Repeatedly ask the user for integers, tracking the running
+                minimum and maximum, until non-integer input is given.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">maximum = None
+minimum = None
+
+while True:
+    user_input = input("Enter a number: ")
+    if not user_input.isnumeric():
+        break
+    number = int(user_input)
+    if maximum is None or number > maximum:
+        maximum = number
+    if minimum is None or number < minimum:
+        minimum = number
+
+print(maximum)
+print(minimum)</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 9 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="habbo hotel bar checkout"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#9</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Habbo Hotel Bar Checkout
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                A checkout system with a menu, order parsing, tax calculation
+                via default parameters, and tip input with validation.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">menu = {
+    "1": ("Habbeer", 3.50),
+    "2": ("Wine", 4.00),
+    "3": ("Java Coffee", 2.50),
+    "4": ("Apple Juice", 6.00),
+    "5": ("Root Access Beer", 1.75)
+}
+
+print("""1. Habbeer ($3.50)
+2. Wine ($4.00)
+3. Java Coffee ($2.50)
+4. Apple Juice ($6.00)
+5. Root Access Beer ($1.75)
+""")
+
+def add_percentage(price, percentage=15):
+    return price + (price * percentage / 100)
+
+def add_tip(price):
+    while True:
+        tip_input = input("How much tip would you like to give? ")
+        if tip_input.isnumeric():
+            return add_percentage(price, int(tip_input))
+        print("Please input a non-negative integer.")
+
+order = input("Please write down your order: ")
+total = 0
+for character in order:
+    if character in menu:
+        total += menu[character][1]
+
+total = add_percentage(total)
+total = add_tip(total)
+print("Total price: $" + str(round(total, 2)))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 10 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="fibonacci sequence"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#10</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Fibonacci Sequence
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Print n numbers of the Fibonacci sequence using simultaneous
+                assignment inside a function.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def fibonacci(n):
+    a, b = 0, 1
+    for i in range(n):
+        print(a)
+        a, b = b, a + b
+
+if __name__ == "__main__":
+    user_input = input("Enter a non-negative integer: ")
+    if not user_input.isnumeric():
+        print("Please input a non-negative integer.")
+    else:
+        fibonacci(int(user_input))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 11 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="grade analyzer"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#11</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">Grade Analyzer</h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Collect integer grades in a loop, then print the minimum,
+                maximum, average, and standard deviation.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def standard_deviation(grades):
+    mean = sum(grades) / len(grades)
+    squared_diffs = 0
+    for grade in grades:
+        squared_diffs += (grade - mean) ** 2
+    variance = squared_diffs / len(grades)
+    return variance ** 0.5
+
+grades = []
+while True:
+    user_input = input("Enter a grade: ")
+    if not user_input.isnumeric():
+        break
+    grades.append(int(user_input))
+
+print(min(grades))
+print(max(grades))
+print(sum(grades) / len(grades))
+print(standard_deviation(grades))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 12 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="recursive factorial"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#12</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Recursive Factorial
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Calculate factorial using recursion — the function calls itself,
+                reducing n by 1 each time until the base case n=0.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+if __name__ == "__main__":
+    user_input = input("Enter a non-negative integer: ")
+    if not user_input.isnumeric():
+        print("Please input a non-negative integer.")
+    else:
+        print(factorial(int(user_input)))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 13 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="unique nationalities"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#13</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Unique Nationalities
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Remove duplicates from a list by manually iterating and only
+                appending items not already seen.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def unique_items(lst):
+    unique = []
+    for item in lst:
+        if item not in unique:
+            unique.append(item)
+    return unique
+
+if __name__ == "__main__":
+    nationalities = [
+        "United States", "Brazil", "Germany", "Spain", "The Netherlands",
+        "United States", "United States", "Australia", "Japan", "Egypt",
+        "South-Africa", "South-Korea", "China", "Japan", "Mexico",
+        "Germany", "Sweden", "The Netherlands", "Canada"
+    ]
+    print(unique_items(nationalities))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 14 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="unique nationalities set"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#14</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                Unique Nationalities (Set)
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                The same deduplication task solved in one line by casting the
+                list to a Python set.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">if __name__ == "__main__":
+    nationalities = [
+        "United States", "Brazil", "Germany", "Spain", "The Netherlands",
+        "United States", "United States", "Australia", "Japan", "Egypt",
+        "South-Africa", "South-Korea", "China", "Japan", "Mexico",
+        "Germany", "Sweden", "The Netherlands", "Canada"
+    ]
+    print(set(nationalities))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 15 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="english to german translator"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#15</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">
+                English to German Translator
+              </h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Look up user input in a dictionary after cleaning it — stripping
+                non-alphabetic characters and lowercasing.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">english_to_german = {
+    "good day": "Guten Tag!",
+    "good morning": "Guten Morgen!",
+    "goodbye": "Auf Wiedersehen!",
+    "how are you": "Wie geht's?",
+    "my name is python": "Mein Name ist Python!",
+    "do you speak english": "Sprechen sie Englisch?",
+    "where is the bathroom": "Wo ist die Toilette?",
+    "thank you": "Danke!",
+    "i am sorry": "Es tut mir leid!",
+    "a large beer please": "Ein grosses Bier, bitte!"
+}
+
+user_input = input("Enter an English sentence: ")
+cleaned = ""
+for character in user_input:
+    if character.isalpha() or character == " ":
+        cleaned += character
+cleaned = cleaned.lower()
+
+if cleaned in english_to_german:
+    print(english_to_german[cleaned])
+else:
+    print("No translation found!")</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 16 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="matrices"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#16</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">Matrices</h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Read a matrix row by row, then perform scalar multiplication
+                (multiply every element by 8) and transposition.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def read_matrix():
+    matrix = []
+    while True:
+        row_input = input("Enter row (or press Enter to finish): ")
+        if row_input == "":
+            break
+        row = [int(x) for x in row_input.split()]
+        matrix.append(row)
+    return matrix
+
+def scalar_multiplication(matrix, scalar):
+    result = []
+    for row in matrix:
+        new_row = [element * scalar for element in row]
+        result.append(new_row)
+    return result
+
+def transpose(matrix):
+    result = []
+    for col_index in range(len(matrix[0])):
+        new_row = [matrix[row_index][col_index] for row_index in range(len(matrix))]
+        result.append(new_row)
+    return result
+
+if __name__ == "__main__":
+    matrix = read_matrix()
+    print(matrix)
+    print(scalar_multiplication(matrix, 8))
+    print(transpose(matrix))</code></pre>
+        </div>
+      </div>
+
+      <!-- Task 17 -->
+      <div
+        class="task-card bg-gray-900 border border-gray-800 rounded-lg overflow-hidden"
+        data-title="insertion sort"
+      >
+        <div class="px-5 pt-5 pb-3">
+          <div class="flex items-start gap-3">
+            <span
+              class="text-xs font-bold bg-indigo-600 text-white rounded px-2 py-0.5 mt-0.5 shrink-0"
+              >#17</span
+            >
+            <div>
+              <h2 class="text-base font-semibold text-white">Insertion Sort</h2>
+              <p class="text-sm text-gray-400 mt-1">
+                Sort a list of integers using the insertion sort algorithm —
+                shifting larger elements right to make room for each current
+                element.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <button
+            class="copy-btn absolute top-2 right-2 z-10 flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium px-2.5 py-1.5 rounded-md"
+            onclick="copyCode(this)"
+          >
+            <svg
+              class="icon-copy w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              />
+            </svg>
+            <svg
+              class="icon-check w-3.5 h-3.5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+          <pre><code class="language-python">def insertion_sort(numbers):
+    for i in range(1, len(numbers)):
+        current = numbers[i]
+        j = i - 1
+        while j >= 0 and numbers[j] > current:
+            numbers[j + 1] = numbers[j]
+            j -= 1
+        numbers[j + 1] = current
+    return numbers
+
+if __name__ == "__main__":
+    user_input = input("Enter a list of numbers separated by spaces: ")
+    items = user_input.split()
+    if not all(item.isnumeric() for item in items):
+        print("Only numbers are allowed as input.")
+    else:
+        numbers = [int(item) for item in items]
+        print(insertion_sort(numbers))</code></pre>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center text-xs text-gray-700 py-8">
+      Python Assignments &mdash; Summer
+    </footer>
+
+    <script>
+      hljs.highlightAll();
+
+      function copyCode(btn) {
+        const pre = btn.closest(".relative").querySelector("pre");
+        const text = pre.querySelector("code").innerText;
+
+        navigator.clipboard.writeText(text).then(() => {
+          btn.classList.add("copied");
+          btn.querySelector(".icon-copy").classList.add("hidden");
+          btn.querySelector(".icon-check").classList.remove("hidden");
+          btn.querySelector(".btn-label").textContent = "Copied!";
+
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.querySelector(".icon-copy").classList.remove("hidden");
+            btn.querySelector(".icon-check").classList.add("hidden");
+            btn.querySelector(".btn-label").textContent = "Copy";
+          }, 2000);
+        });
+      }
+
+      document.getElementById("search").addEventListener("input", function () {
+        const query = this.value.toLowerCase().trim();
+        const cards = document.querySelectorAll(".task-card");
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const title = card.dataset.title;
+          const matches = !query || title.includes(query);
+          card.style.display = matches ? "" : "none";
+          if (matches) visibleCount++;
+        });
+
+        document.getElementById("no-results").style.display =
+          visibleCount === 0 ? "block" : "none";
+      });
+    </script>
+  </body>
+</html>
